@@ -1,0 +1,48 @@
+$ node tests/rules.cjs
+T01 R01 initial state and enemy forecast OK
+T02 R02 invalid targets, incomplete and impossible costs leave state untouched OK
+T03 R02 insufficient shared bottles and dead-character restrictions OK
+T04 R03 action order and simultaneous reservation OK
+T05 R03 overflow is true damage, once per survivor OK
+T06 R04 break, vulnerability, armor and cancel OK
+T07 R04 retarget once and all-target count OK
+T08 R05 sequential shields and single-target miss OK
+T09 R05 shields expire and healing caps OK
+T10 R06 ratio ties, fallen fallback and fixed intent OK
+T11 R06 dragon half-health transition is deferred OK
+T12 R07 growth, revive, persistence, no action at camp OK
+T13 R08 terminal order, turn 12 and lockout OK
+T14 R09 identical prefix and outcome split OK
+Checked prefixes 99
+T15 R07-R09 all eight deterministic paths from opening OK
+15 groups passed
+
+$ node tests/independent.cjs
+Seed 15153, distinct reachable turn starts 4800
+{"stage":[956,1875,1969],"intents":6700,"transitions":50823,"overflows":1268,"revivals":368,"misses":714,"shatters":15762,"phaseTwo":846}
+Independent command sets, target forecasts and complete resulting states agree.
+
+$ node tests/minimum.cjs
+Stage 1 edge 0 trials 367 min HP after each depth 4/0
+Stage 2 edge 0 trials 409 min HP after each depth 18/0
+Stage 2 edge 2 trials 378 min HP after each depth 12/0
+Stage 3 edge 0 trials 1881 min HP after each depth 45/22/1/0
+Stage 3 edge 2 trials 378 min HP after each depth 41/14/0
+Stage 3 edge 4 trials 477 min HP after each depth 37/6/0
+Relaxed lower bound 2+2+3 real turns 2+2+3 minimum 7
+
+$ node tests/browser.cjs
+Chrome 159.0.8154.113 Playwright 1.62.1
+B1 starter, idle, invalid cost, target, resize, blur, duplicate submit, log, reset and help OK
+B2 keyboard: 12 common combat rounds, two upgrades, surge wins vs glow loses, forward history replaced OK
+B3 full pointer run: knockout, revival, victory in 17 rounds OK
+B4 landscape emulated touch: twice coated, victory in 9 rounds OK
+B5 force won 7
+B5 noBreak won 8
+B5 stall lost 12
+B5 basic lost 7
+Committed inputs {"keyboard":54,"mouse":20,"touch":11} offline, no page errors
+
+$ node tests/compare.cjs
+Width 1366 routes 8 nodes 99 action reports 1929 offline OK
+Width 390 routes 8 nodes 99 action reports 1929 offline OK
