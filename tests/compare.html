@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>炉火渡 · 招式对照</title>
+<style>
+:root{color-scheme:dark;--paper:#fff2cd;--soft:#acc8c7;--fresh:#81edd0;--amber:#ffcb7a;--bad:#ffa488;--deep:#0e2531;--line:#375260}
+*{box-sizing:border-box}
+body{margin:0;background:#091b25;color:var(--paper);font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,94vw);margin:auto;padding:18px 0 40px}
+header,nav,.row,.line,.stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding-bottom:16px}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;letter-spacing:1px}
+h1 span{font-size:16px;color:var(--amber);margin-left:10px}
+h2{font-size:21px}
+h3{font-size:20px}
+a{color:var(--fresh);text-underline-offset:4px}
+button,select{font:inherit;color:var(--paper);background:#183843;border:1px solid #506e76;border-radius:9px;cursor:pointer;min-height:42px;padding:6px 14px;max-width:100%}
+button:hover:enabled,select:hover{border-color:var(--amber)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button.key{background:var(--amber);font-weight:700;color:#352f26;border-color:transparent}
+nav{background:#12303c;border-radius:14px;padding:17px 22px;gap:12px}
+nav input{flex:1;min-width:100px;accent-color:var(--amber)}
+#point{font-weight:700;color:var(--amber);min-width:92px;text-align:center}
+#scene{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--deep);margin:16px 0;align-items:stretch}
+#land{height:100%;width:100%;display:block;object-fit:cover}
+#left{background:#183745;overflow:hidden;display:grid;align-content:center;min-height:156px}
+#before{padding:18px 22px;display:grid;gap:10px}
+#before h2{color:var(--amber);font-size:20px}
+#before p{color:var(--soft)}
+.stats{gap:6px}
+.stats b{background:#203e4a;padding:3px 10px;border-radius:6px;font-weight:600;font-size:15px}
+#panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{background:var(--deep);border-radius:14px;border:1px solid var(--line);padding:18px 22px;min-width:0}
+section:first-child{border-top:3px solid var(--amber)}
+section:last-child{border-top:3px solid var(--fresh)}
+section .row span{font-size:15px;letter-spacing:1px}
+.column-head{margin-bottom:12px;font-size:16px;font-weight:bold;color:var(--amber)}
+#trial .column-head{color:var(--fresh)}
+#picked,#choice{width:100%;background:#173945;min-height:47px;border-radius:8px}
+#picked{padding:10px 14px}
+section .body{display:grid;gap:6px}
+section ol{padding:0 0 0 1.8em;margin:12px 0 14px;min-height:84px;color:var(--soft)}
+li::marker{color:#70959f}
+em{font-style:normal;color:var(--fresh)}
+.danger{color:var(--bad)}
+.result{padding-top:10px;border-top:1px solid var(--line)}
+.result p{font-size:15px;color:var(--soft);margin-top:3px}
+#explain{margin-top:15px;background:#172d35;padding:14px 18px;color:#f9d69b;border-radius:12px}
+details{margin:18px 0;color:var(--soft)}
+summary{cursor:pointer;color:var(--paper)}
+details div{overflow:auto}
+table{width:100%;margin-top:10px;border-collapse:collapse;text-align:left;white-space:nowrap}
+td,th{border-bottom:1px solid var(--line);padding:8px 12px}
+[aria-current]{color:var(--amber);background:#173340}
+.jump{min-height:35px;padding:4px 16px}
+#count{letter-spacing:0;font-weight:400;color:var(--soft)}
+footer{color:var(--soft);font-size:14px;margin-top:16px}
+@media(max-width:780px){main{width:93vw}#scene,#panels{grid-template-columns:1fr}#land{height:auto}#left{min-height:0}nav{padding:12px;gap:8px}nav #route{flex:1;min-width:45%}nav input{order:5;flex:1 0 100%}#prev,#next{flex:auto}#point{min-width:85px}section,#before{padding:15px}section ol{min-height:0}header a{font-size:14px}#choice{font-size:15px}#panels{gap:10px}button{padding:6px 10px}}
+@media(max-width:600px){
+ nav{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"route route fork" "prev point next" "range range range"}
+ nav #route{grid-area:route;width:100%}#fork{grid-area:fork;white-space:nowrap}#prev{grid-area:prev}#next{grid-area:next}#point{grid-area:point}#step{grid-area:range;width:100%;margin:6px 0}
+ nav button,nav select{padding:6px 8px}
+}
+@media(min-width:781px) and (max-width:1050px){#land{height:auto}#before{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>炉火渡 <span>招式对照</span></h1><div class="line"><a href="../reference/index.html">试玩成品</a><a href="../BRIEF.md">原始需求</a></div></header>
+<nav aria-label="复查路线">
+<select id="route" aria-label="选择路线"></select>
+<button id="fork" class="key">看最后一招</button>
+<button id="prev" aria-label="上一步">←</button><span id="point"></span><button id="next" aria-label="下一步">→</button>
+<input aria-label="定位决策步" id="step" type="range" min="1" value="1">
+</nav>
+<div id="scene"><div id="left"><canvas id="land" role="img" aria-label="当前交战地点与角色" width="1320" height="400"></canvas></div><div id="before"></div></div>
+<div id="panels" aria-live="polite">
+<section id="actual"><div class="row column-head">原路线 <span id="label"></span></div><div id="picked"></div><div class="body"></div></section>
+<section id="trial"><div class="row column-head">改选一招 <span id="count"></span></div><select aria-label="同一局面的其他合法选择" id="choice"></select><div class="body"></div></section>
+</div>
+<p id="explain"></p>
+<details><summary>展开完整路线，选择任一步复核</summary><div>
+<table><thead><tr><th>步骤</th><th>关卡</th><th>选择</th><th>结算后生命</th><th>余火 / 药露</th><th>结果</th></tr></thead><tbody id="table"></tbody></table>
+</div></details>
+<footer>两列从相同的回合起点计算。右边只重算这一次选择，后续步骤沿原路线保留。休整算一个步骤，不增加战斗回合。所有路线从开局重放，图中角色为本题原画。可用左、右方向键切换步骤。</footer>
+</main>
+<script src="../reference/book.js"></script>
+<script src="../reference/paint.js"></script>
+<script src="../reference/battle.js"></script>
+<script src="routes.js"></script>
+<script src="compare.js"></script>
+</body></html>
